@@ -1,12 +1,12 @@
 [keybinds]
 # Applications and session
-"Mod+Space" = { action = "spawn:vicinae toggle", repeat = false }
-"Mod+Q" = { action = "spawn:kitty", repeat = false }
-"Mod+W" = { action = "spawn:zen-beta", repeat = false }
-"Mod+E" = { action = "spawn:kitty --app-id=yazi yazi", repeat = false }
+"Mod+Space" = { action = "spawn vicinae toggle", repeat = false }
+"Mod+Q" = { action = "spawn kitty", repeat = false }
+"Mod+W" = { action = "spawn zen-beta", repeat = false }
+"Mod+E" = { action = "spawn kitty --app-id=yazi yazi", repeat = false }
 "Mod+X" = { action = "window-close", repeat = false }
 "Mod+Shift+Escape" = "session-quit"
-"Mod+Shift+S" = { action = 'spawn:grim -g "$(slurp)" - | wl-copy', repeat = false }
+"Mod+Shift+S" = { action = 'spawn grim -g "$(slurp)" - | wl-copy', repeat = false }
 "Mod+Shift+Return" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Focus and movement
@@ -41,24 +41,24 @@
 "Mod+R" = "window-cycle-primary-extent"
 
 # Workspaces
-"Mod+1" = "workspace-switch:1"
-"Mod+2" = "workspace-switch:2"
-"Mod+3" = "workspace-switch:3"
-"Mod+4" = "workspace-switch:4"
-"Mod+5" = "workspace-switch:5"
-"Mod+6" = "workspace-switch:6"
-"Mod+7" = "workspace-switch:7"
-"Mod+8" = "workspace-switch:8"
-"Mod+9" = "workspace-switch:9"
-"Mod+Shift+1" = "window-move-to-workspace:1"
-"Mod+Shift+2" = "window-move-to-workspace:2"
-"Mod+Shift+3" = "window-move-to-workspace:3"
-"Mod+Shift+4" = "window-move-to-workspace:4"
-"Mod+Shift+5" = "window-move-to-workspace:5"
-"Mod+Shift+6" = "window-move-to-workspace:6"
-"Mod+Shift+7" = "window-move-to-workspace:7"
-"Mod+Shift+8" = "window-move-to-workspace:8"
-"Mod+Shift+9" = "window-move-to-workspace:9"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
 
 # Scratchpad
 "Mod+Shift+Tab" = { action = "window-move-to-scratchpad", repeat = false }
@@ -66,6 +66,4 @@
 "Mod+Ctrl+Tab" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Shift+Ctrl+Tab" = "scratchpad-focus-next"
 
-
 "Mod+MouseMiddle" = "layout-scroll-drag"
-

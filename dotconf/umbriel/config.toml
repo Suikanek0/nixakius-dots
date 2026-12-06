@@ -16,7 +16,7 @@ track_layout = "global"
 
 
 [input.focus]
-follows_mouse = false
+follows_mouse = "sloppy"
 
 [include.optional]
 files = []

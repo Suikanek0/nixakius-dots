@@ -17,6 +17,10 @@ post_hook = 'vicinae theme set matugen'
 input_path = '~/nixakius-dots/dotconf/matugen/templates/umbriel.toml'
 output_path = '~/nixakius-dots/dotconf/umbriel/colors.toml'
 
+[templates.driftwm]
+input_path = '~/nixakius-dots/dotconf/matugen/templates/driftwm.toml'
+output_path = '~/nixakius-dots/dotconf/driftwm/config.toml'
+
 #[templates.zen_usercontent]
 #input_path = '~/nixakius-dots/dotconf/matugen/templates/userContent.css.template'
 #output_path = '~/nixakius-dots/dotconf/zen/default/chrome/userContent.css'

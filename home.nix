@@ -111,6 +111,11 @@ in
     recursive = true;
   };
 
+  xdg.configFile."driftwm" = {
+    source = mksymlink "${dotfiles}/driftwm";
+    recursive = true;
+  };
+
 
   xdg.dataFile."vicinae/themes/matugen.toml" = {
     source = mksymlink "${dotfiles}/vicinae/themes/matugen.toml";

@@ -1,0 +1,298 @@
+autostart =[ 
+"awww-daemon",
+"musicpresence",
+"opendeck",
+"sleep 1.1 && kitty --app-id=rmpc -o font_size=14 rmpc",
+"sleep 0.3 && kitty --app-id=lavat ~/nixakius-dots/dotconf/lavat.sh",
+"sleep 0.6 && kitty --app-id=eyecandy peaclock",
+"sleep 0.8 && kitty --app-id=eyecandy pipes.sh",
+"sleep 0.8 && kitty --app-id=eyecandy cava",
+"sleep 2 && mpc rescan && mpc clear && mpc add / && mpc shuffle && mpc consume off",
+"sleep 1; obs --startreplaybuffer",
+"sleep 1; nicotine-plus",
+"rm -r ~/.config/obs-studio/.sentinel",
+]
+
+# ---------------------------------------------------------------------------
+# Keybindings 
+# ---------------------------------------------------------------------------
+[keybindings]
+"mod+x" = "close-window"
+"mod+shift+x" = "suspend-window"
+"mod+space" = "spawn vicinae toggle"
+"mod+q" = "exec kitty"
+"mod+w" = "exec zen-beta"
+"mod+e" = "exec kitty --app-id=yazi yazi"
+"mod+shift+s" = 'spawn grim -g "$(slurp)" - | wl-copy'
+
+
+"mod+h" = "focus-nearest left"
+"mod+j" = "focus-nearest down"
+"mod+k" = "focus-nearest up"
+"mod+l" = "focus-nearest right"
+
+"mod+shift+h" = "pan-viewport left"
+"mod+shift+j" = "pan-viewport down"
+"mod+shift+k" = "pan-viewport up"
+"mod+shift+l" = "pan-viewport right"
+
+"mod+ctrl+h" = "move-to-snap left"
+"mod+ctrl+j" = "move-to-snap down"
+"mod+ctrl+k" = "move-to-snap up"
+"mod+ctrl+l" = "move-to-snap right"
+
+"mod+ctrl+shift+h" = "send-cursor-to-output left"
+"mod+ctrl+shift+j" = "send-cursor-to-output down"
+"mod+ctrl+shift+k" = "send-cursor-to-output up"
+"mod+ctrl+shift+l" = "send-cursor-to-output right"
+
+"mod+alt+h" = "resize-to-snap left"
+"mod+alt+j" = "resize-to-snap down"
+"mod+alt+k" = "resize-to-snap up"
+"mod+alt+l" = "resize-to-snap right"
+
+# zoom
+"mod+equal" = "zoom-in"             # mod + =
+"mod+minus" = "zoom-out"            # mod + -
+"mod+0" = "zoom-reset"              # back to 1.0
+"mod+shift+z" = "zoom-to-fit"             # show every window
+"mod+z" = "zoom-to-fit-snapped"
+
+# jump to workspace
+"mod+1" = "go-to-bookmark 1"
+"mod+2" = "go-to-bookmark 2"
+"mod+3" = "go-to-bookmark 3"
+
+# send focused window to workspace
+"mod+shift+1" = "move-to-bookmark 1"
+"mod+shift+2" = "move-to-bookmark 2"
+"mod+shift+3" = "move-to-bookmark 3"
+
+"mod+shift+ctrl+1" = "set-bookmark 1"
+"mod+shift+ctrl+2" = "set-bookmark 2"
+"mod+shift+ctrl+3" = "set-bookmark 3"
+"mod+shift+ctrl+4" = "set-bookmark 4"
+
+
+
+[session]
+restore_windows = false
+restore_camera = true
+restore_bookmarks = true
+# ---------------------------------------------------------------------------
+# keyboard
+# ---------------------------------------------------------------------------
+[input.keyboard]
+layout = "us"                       # XKB layout (e.g. "us,ru")
+remember_layout_per_window = false
+variant = ""                        # e.g. "dvorak"
+options = ""                        # e.g. "grp:win_space_toggle", "caps:escape"
+model = ""
+repeat_rate = 25                    # keys/sec
+repeat_delay = 200                  # ms before repeat starts
+layout_independent = true           # match bindings by physical key
+num_lock = true
+caps_lock = false
+
+# ---------------------------------------------------------------------------
+# trackpad
+# ---------------------------------------------------------------------------
+[input.trackpad]
+tap_to_click = true
+natural_scroll = true
+tap_and_drag = true
+accel_speed = 0.0                   # -1.0 to 1.0
+accel_profile = "adaptive"          # "flat" or "adaptive"
+click_method = "none"               # "none", "clickfinger", "button_areas"
+disable_while_typing = true
+scroll_liftoff_damping = false
+enable = true
+disable_on_external_mouse = false
+
+# ---------------------------------------------------------------------------
+# mouse
+# ---------------------------------------------------------------------------
+[input.mouse]
+accel_speed = 0.0                   # -1.0 to 1.0
+accel_profile = "flat"              # "flat" or "adaptive"
+natural_scroll = false
+left_handed = false
+
+# ---------------------------------------------------------------------------
+# cursor
+# ---------------------------------------------------------------------------
+[cursor]
+theme = "none"                      # "none" = inherit from environment
+size = 0                            # 0 = inherit from environment
+inactive_opacity = 0.5              # cursor opacity on non-active outputs
+
+# ---------------------------------------------------------------------------
+# mouse behavior and bindings
+# ---------------------------------------------------------------------------
+[mouse]
+resize_on_border = true
+decoration_resize_snapped = true
+decoration_fit_snapped = true
+
+[mouse.on-window]
+"alt+left" = "move-window"
+"alt+shift+left" = "move-snapped-windows"
+"alt+right" = "resize-window-snapped"
+"alt+shift+right" = "resize-window"
+"alt+middle" = "fit-window-snapped"
+"alt+shift+middle" = "fit-window"
+"mod+middle" = "fill-window"
+
+[mouse.on-canvas]
+"left" = "pan-viewport"
+"trackpad-scroll" = "pan-viewport"
+"wheel-scroll" = "zoom"
+
+[mouse.anywhere]
+"mod+left" = "pan-viewport"
+"mod+ctrl+left" = "focus-nearest"
+"mod+trackpad-scroll" = "pan-viewport"
+"mod+wheel-scroll" = "zoom"
+
+# ---------------------------------------------------------------------------
+# appearance: window decorations
+# ---------------------------------------------------------------------------
+[decorations]
+bg_color = "#16130b"
+fg_color = "#e9e2d4"
+corner_radius = 0
+shadow = true
+
+title_bar_height = 25
+font = "JetBrainsMono Nerd Font"
+font_size = 11
+font_weight = "medium"              # thin ... black
+title_align = "center"              # "left" or "center"
+
+# "client" (app's own title bar), "minimal" (no title bar) or "none"
+default_mode = "minimal"
+
+border_width = 6                    # 0 = no border
+border_color = "#979080"
+border_color_focused = "#dec56e"
+
+opacity = 1.0                       # unfocused windows
+opacity_focused = 1.0               # focused windows
+blur = false
+
+# ---------------------------------------------------------------------------
+# Appearance: outline drawn for other monitors' viewports
+# ---------------------------------------------------------------------------
+[output.outline]
+color = "#dec56e"
+thickness = 0
+opacity = 0.5
+
+# ---------------------------------------------------------------------------
+# Appearance: effects and animation
+# ---------------------------------------------------------------------------
+[effects]
+blur_radius = 3 
+blur_strength = 1.5
+animate_blur_fps = 20
+animation_speed = 0.5               # 1 = instant
+animation_scale = 0.95              # 1 = fade only
+
+# ---------------------------------------------------------------------------
+# Appearance: background
+# ---------------------------------------------------------------------------
+[background]
+# "default" (dot grid), "shader", "tile", "wallpaper" or "none".
+# For shader/tile/wallpaper, add: path = "~/Pictures/Wallpapers/wall.jpg"
+type = "none"
+mirror_tile = false
+cache_shader = false
+transparent_shader = false
+cache_budget_mb = 128
+animate_fps = 0                     # 0 = every frame
+
+[[outputs]]
+name = "DP-1"
+mode = "1920x1080@180"
+position = [0, 0]
+scale = 1.0
+
+[[outputs]]
+name = "DP-2"
+position = [1920, 200]
+transform = "180"
+scale = 1.0
+
+[[outputs]]
+name = "HDMI-A-1"
+position = [1920, -880]
+transform = "normal"
+scale = 1.0
+
+
+# ---------------------------------------------------------------------------
+# window rules
+# ---------------------------------------------------------------------------
+[[window_rules]]
+app_id = "org.pulseaudio.pavucontrol"
+position = [181, 4298]
+size = [1316, 779]
+ 
+[[window_rules]]
+app_id = "lavat"
+title = "lavat.sh"
+position = [2766, 3807]
+size = [556, 415]
+widget = true
+ 
+[[window_rules]]
+app_id = "eyecandy"
+title = "cava"
+position = [1619, 3010]
+size = [1212, 154]
+widget = true
+ 
+[[window_rules]]
+app_id = "eyecandy"
+title = "pipes.sh"
+position = [2453, 3281]
+size = [374, 538]
+widget = true
+ 
+[[window_rules]]
+app_id = "eyecandy"
+title = "peaclock"
+position = [2855, 2985]
+size = [407, 206]
+widget = true
+ 
+[[window_rules]]
+app_id = "rmpc"
+title = "rmpc"
+position = [1619, 3525]
+size = [1212, 851]
+widget = true
+
+[[window_rules]]
+app_id = "org.nicotine_plus.Nicotine"
+position = [1769, 2253]
+size = [1684, 861]
+
+[[window_rules]]
+app_id = "com.obsproject.Studio"
+position = [181, 3466]
+size = [1316, 861]
+
+[[window_rules]]
+app_id = "opendeck"
+position = [-915, 3885]
+size = [824, 959]
+
+
+# ---------------------------------------------------------------------------
+# other settings 
+# ---------------------------------------------------------------------------
+
+
+
+

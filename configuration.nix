@@ -2,6 +2,7 @@
   config,
   pkgs,
   inputs,
+  lib,
   ...
 }:
 
@@ -22,6 +23,12 @@
 #    };
 #   };
 
+# app image support
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   environment.extraInit = ''
     export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share"
   '';
@@ -31,6 +38,13 @@
     "nix-command"
     "flakes"
   ];
+
+  # eac experimental support
+  eacnix.enable = true;
+  eacnix.boot.addToBootOrder = true;
+  eacnix.vendor = "bazzite";
+  eacnix.nvidia.enable = true;
+
 
   # nvidia
   hardware.nvidia = {
@@ -72,21 +86,31 @@
    };
   programs.steam.enable = true;
   programs.umbriel.enable = true;
+  programs.driftwm.enable = true;
   programs.ssh.startAgent = true;
   services.gnome.gcr-ssh-agent.enable = false;
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
 
-# grub bootloader
-  boot.loader = {
-    grub = {
-      enable = true;
-      useOSProber = true;
-      copyKernels = true;
-      efiSupport = true;
-      devices = [ "nodev" ];
-    };
+# portals
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
+
+# bootloader
+  boot.loader = {
+  	systemd-boot.enable = lib.mkForce false;
+  };
+
+  boot.lanzaboote = {
+  	enable = true;
+	pkiBundle = "/var/lib/sbctl";
+	autoGenerateKeys.enable = true;
+	autoEnrollKeys.enable = true;
+  };
+
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "video=DP-1:1920x1080@180" ];
 
@@ -116,7 +140,7 @@
   };
 
   defaultGateway = "192.168.100.1";
-  nameservers = [ "192.168.100.50" ];
+  nameservers = [ "1.1.1.1" ];
 };
 
   # Set your time zone.
@@ -173,6 +197,7 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.nvidia.acceptLicense = true;
 
   # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
@@ -181,6 +206,7 @@
     dnsmasq
     neovim
     fastfetch
+    pfetch
     git
     efibootmgr
     vesktop
@@ -202,6 +228,14 @@
     nicotine-plus
     rsync
     kitty
+    btop
+    cmatrix
+    python3
+    bubblewrap
+    qdirstat
+    heroic
+    sbctl
+    vinegar
     inkscape
     smartmontools
     polkit_gnome
@@ -258,6 +292,7 @@
       "org.vinegarhq.Sober"
       "me.amankhanna.opendeck"
       "sh.ppy.osu"
+      "com.epicgames.launcher"
     ];
     overrides = {
       settings = {
