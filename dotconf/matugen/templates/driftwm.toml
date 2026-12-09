@@ -1,12 +1,12 @@
 autostart =[ 
 "awww-daemon",
 "musicpresence",
-"opendeck",
+"flatpak run me.amankhanna.opendeck",
 "sleep 1.1 && kitty --app-id=rmpc -o font_size=14 rmpc",
 "sleep 0.3 && kitty --app-id=lavat ~/nixakius-dots/dotconf/lavat.sh",
-"sleep 0.6 && kitty --app-id=eyecandy peaclock",
-"sleep 0.8 && kitty --app-id=eyecandy pipes.sh",
-"sleep 0.8 && kitty --app-id=eyecandy cava",
+"sleep 0.6 && kitty --app-id=eyecandy-peaclock peaclock",
+"sleep 0.8 && kitty --app-id=eyecandy-pipes pipes.sh",
+"sleep 0.8 && kitty --app-id=eyecandy-cava cava",
 "sleep 2 && mpc rescan && mpc clear && mpc add / && mpc shuffle && mpc consume off",
 "sleep 1; obs --startreplaybuffer",
 "sleep 1; nicotine-plus",
@@ -134,13 +134,22 @@ resize_on_border = true
 decoration_resize_snapped = true
 decoration_fit_snapped = true
 
+
+
 [mouse.on-window]
-"alt+left" = "move-window"
-"alt+shift+left" = "move-snapped-windows"
-"alt+right" = "resize-window-snapped"
-"alt+shift+right" = "resize-window"
-"alt+middle" = "fit-window-snapped"
-"alt+shift+middle" = "fit-window"
+"alt+left" = "none"
+"alt+shift+left" = "none"
+"alt+right" = "none"
+"alt+shift+right" = "none"
+"alt+middle" = "none"
+"alt+shift+middle" = "none"
+
+"mod+alt+left" = "move-window"
+"mod+alt+shift+left" = "move-snapped-windows"
+"mod+alt+right" = "resize-window-snapped"
+"mod+alt+shift+right" = "resize-window"
+"mod+alt+middle" = "fit-window-snapped"
+"mod+alt+shift+middle" = "fit-window"
 "mod+middle" = "fill-window"
 
 [mouse.on-canvas]
@@ -240,35 +249,30 @@ size = [1316, 779]
  
 [[window_rules]]
 app_id = "lavat"
-title = "lavat.sh"
 position = [2766, 3807]
 size = [556, 415]
 widget = true
- 
+
 [[window_rules]]
-app_id = "eyecandy"
-title = "cava"
+app_id = "eyecandy-cava"
 position = [1619, 3010]
 size = [1212, 154]
 widget = true
- 
+
 [[window_rules]]
-app_id = "eyecandy"
-title = "pipes.sh"
+app_id = "eyecandy-pipes"
 position = [2453, 3281]
 size = [374, 538]
 widget = true
- 
+
 [[window_rules]]
-app_id = "eyecandy"
-title = "peaclock"
+app_id = "eyecandy-peaclock"
 position = [2855, 2985]
 size = [407, 206]
 widget = true
- 
+
 [[window_rules]]
 app_id = "rmpc"
-title = "rmpc"
 position = [1619, 3525]
 size = [1212, 851]
 widget = true

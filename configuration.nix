@@ -71,6 +71,7 @@
 
   programs.obs-studio = {
     enable = true;
+    enableVirtualCamera = true;
     package = (
       pkgs.obs-studio.override {
         cudaSupport = true;
@@ -93,11 +94,24 @@
   programs.virt-manager.enable = true;
 
 # portals
-  xdg.portal = {
+ xdg.portal = {
+  enable = true;
+
+  wlr = {
     enable = true;
-    wlr.enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    settings = {
+      screencast = {
+        chooser_type = "simple";
+        chooser_cmd = "${pkgs.slurp}/bin/slurp -f '%o' -or";
+        max_fps = 60;
+      };
+    };
   };
+
+  extraPortals = [
+    pkgs.xdg-desktop-portal-gtk
+  ];
+};
 
 # bootloader
   boot.loader = {
@@ -191,6 +205,7 @@
       "networkmanager"
       "wheel"
       "libvirtd"
+      "video"
     ];
     packages = with pkgs; [ ];
   };
@@ -228,6 +243,7 @@
     nicotine-plus
     rsync
     kitty
+    fuzzel
     btop
     cmatrix
     python3
@@ -311,6 +327,7 @@
 
   # Enable the OpenSSH daemon.
    services.openssh.enable = true;
+   # gnome polkit
    systemd.user.services.polkit-gnome-authentication-agent-1 = {
      description = "polkit-gnome-authentication-agent-1";
      wantedBy = [ "graphical-session.target" ];
