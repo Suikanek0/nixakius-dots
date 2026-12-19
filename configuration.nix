@@ -14,49 +14,47 @@
     inputs.umbriel.nixosModules.default
   ];
 
-#  stylix = {
-#    enable = true;
-#    image = ./dotconf/wallpapers/current_wallpaper;
-#    polarity = "dark";
-#    opacity = {
-#      terminal = 0.95;
-#    };
-#   };
+  #  stylix = {
+  #    enable = true;
+  #    polarity = "dark";
+  #    opacity = {
+  #      terminal = 0.95;
+  #    };
+  #   };
 
-# app image support
+  # Appimage support
   programs.appimage = {
     enable = true;
     binfmt = true;
   };
 
+  # Env
   environment.extraInit = ''
     export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share"
   '';
 
-  # experimental func
+  # Flake Support
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
 
-  # eac experimental support
+  # EasyAntiCheat "experimental" support
   eacnix.enable = true;
   eacnix.boot.addToBootOrder = true;
   eacnix.vendor = "bazzite";
   eacnix.nvidia.enable = true;
 
-
-  # nvidia
+  # Nvidia
   hardware.nvidia = {
     open = true;
     nvidiaSettings = true;
     videoAcceleration = true;
     modesetting.enable = true;
   };
-
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  # programs
+  # Programs
   programs.starship = {
     enable = true;
     settings = {
@@ -67,7 +65,7 @@
         ssh_only = false;
       };
     };
-  };  
+  };
 
   programs.obs-studio = {
     enable = true;
@@ -84,7 +82,7 @@
       obs-gstreamer
       obs-vkcapture
     ];
-   };
+  };
   programs.steam.enable = true;
   programs.umbriel.enable = true;
   programs.driftwm.enable = true;
@@ -93,36 +91,37 @@
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
 
-# portals
- xdg.portal = {
-  enable = true;
-
-  wlr = {
+  # Portals
+  xdg.portal = {
     enable = true;
-    settings = {
-      screencast = {
-        chooser_type = "simple";
-        chooser_cmd = "${pkgs.slurp}/bin/slurp -f '%o' -or";
-        max_fps = 60;
+
+    wlr = {
+      enable = true;
+      settings = {
+        screencast = {
+          chooser_type = "simple";
+          chooser_cmd = "${pkgs.slurp}/bin/slurp -f '%o' -or";
+          max_fps = 30;
+          force_mod_linear = 1;
+        };
       };
     };
+
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+    ];
   };
 
-  extraPortals = [
-    pkgs.xdg-desktop-portal-gtk
-  ];
-};
-
-# bootloader
+  # Bootloader
   boot.loader = {
-  	systemd-boot.enable = lib.mkForce false;
+    systemd-boot.enable = lib.mkForce false;
   };
 
   boot.lanzaboote = {
-  	enable = true;
-	pkiBundle = "/var/lib/sbctl";
-	autoGenerateKeys.enable = true;
-	autoEnrollKeys.enable = true;
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+    autoGenerateKeys.enable = true;
+    autoEnrollKeys.enable = true;
   };
 
   boot.loader.efi.canTouchEfiVariables = true;
@@ -135,28 +134,6 @@
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Enable networking
-  networking.networkmanager.enable = true;
-
-  networking = {
-  useDHCP = false;
-  bridges = {
-    "br0" = {
-      interfaces = [ "enp42s0" ]; # Podmień na swoją nazwę interfejsu (np. eth0, eno1)
-    };
-  };
-
-  # Konfiguracja adresu IP dla utworzonego mostu
-  interfaces.br0 = {
-    ipv4.addresses = [ {
-      address = "192.168.100.100";
-      prefixLength = 24;
-    } ];
-  };
-
-  defaultGateway = "192.168.100.1";
-  nameservers = [ "1.1.1.1" ];
-};
-
   # Set your time zone.
   time.timeZone = "Europe/Warsaw";
 
@@ -243,6 +220,9 @@
     nicotine-plus
     rsync
     kitty
+    zerotierone
+    wireshark
+    discord-canary
     fuzzel
     btop
     cmatrix
@@ -322,32 +302,78 @@
     };
 
     update.onActivation = true;
-   };
-  # List services that you want to enable:
+  };
+
+#  Services
 
   # Enable the OpenSSH daemon.
-   services.openssh.enable = true;
-   # gnome polkit
-   systemd.user.services.polkit-gnome-authentication-agent-1 = {
-     description = "polkit-gnome-authentication-agent-1";
-     wantedBy = [ "graphical-session.target" ];
-     wants = [ "graphical-session.target" ];
-     after = [ "graphical-session.target" ];
-     serviceConfig = {
-       Type = "simple";
-       ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-       Restart = "on-failure";
-       RestartSec = 1;
-       TimeoutStopSec = 10;
-     };
-   };
+  services.openssh.enable = true;
+  # gnome polkit
+  systemd.user.services.polkit-gnome-authentication-agent-1 = {
+    description = "polkit-gnome-authentication-agent-1";
+    wantedBy = [ "graphical-session.target" ];
+    wants = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
+  };
+  security.polkit.enable = true;
+  # audio service
+  services.pipewire = {
+    enable = true; # if not already enabled
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    # If you want to use JACK applications, uncomment the following
+    #jack.enable = true;
+  };
+
+# Networking
+  networking.networkmanager.enable = true;
+
+  # Bridge
+  networking = {
+    useDHCP = false;
+    bridges = {
+      "br0" = {
+        interfaces = [ "enp42s0" ];
+      };
+    };
+
+    interfaces.br0 = {
+      ipv4.addresses = [
+        {
+          address = "192.168.100.100";
+          prefixLength = 24;
+        }
+      ];
+    };
+
+    defaultGateway = "192.168.100.1";
+    nameservers = [ "192.168.100.50" ];
+  };
+
+  # VPN conf
+  services.zerotierone = {
+    enable = true;
+    joinNetworks = [ "a581878f7da52da7" ];
+  };
 
   # Open ports in the firewall.
-   networking.firewall.enable = true;
-   networking.firewall.allowedTCPPorts = [ 2234 51234 ];
-   networking.firewall.allowedUDPPorts = [ 51234 ];
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [
+      2234
+      51234
+    ];
+    allowedUDPPorts = [ 51234 ];
+  };
 
-  security.polkit.enable = true;
   # windows disk mount
   fileSystems."/home/suika/windows" = {
     device = "/dev/disk/by-uuid/EE3AD89A3AD860DF";
@@ -361,18 +387,9 @@
       "fmask=0133"
       "windows_names"
     ];
-   };
-
-
-  services.pipewire = {
-    enable = true; # if not already enabled
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment the following
-    #jack.enable = true;
   };
-# Disable suspend of Toslink output to prevent audio popping.
+
+  # Disable suspend of Toslink output to prevent audio popping.
   services.pipewire.wireplumber.extraConfig."99-disable-suspend" = {
     "monitor.alsa.rules" = [
       {

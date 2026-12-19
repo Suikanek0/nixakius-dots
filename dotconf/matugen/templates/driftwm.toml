@@ -16,10 +16,14 @@ autostart =[
 # ---------------------------------------------------------------------------
 # Keybindings 
 # ---------------------------------------------------------------------------
+[bindings]
+disable_defaults = ["keys"]
+
 [keybindings]
 "mod+x" = "close-window"
 "mod+shift+x" = "suspend-window"
 "mod+space" = "spawn vicinae toggle"
+"mod+f" = "toggle-fullscreen"
 "mod+q" = "exec kitty"
 "mod+w" = "exec zen-beta"
 "mod+e" = "exec kitty --app-id=yazi yazi"

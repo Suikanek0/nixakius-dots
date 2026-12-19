@@ -11,6 +11,7 @@ in
   home.stateVersion = "26.05";
   programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
     settings = {
       "github.com" = {
         hostname = "github.com";
@@ -21,6 +22,11 @@ in
         hostname = "192.168.100.50";
 	identityFile = "~/.ssh/steamdeck";
 	user = "serwer";
+    };
+      "proxmox" = {
+        hostname = "192.168.100.51";
+	identityFile = "~/.ssh/proxmox";
+	user = "root";
     };
    };
   };
