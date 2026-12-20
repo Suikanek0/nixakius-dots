@@ -220,6 +220,9 @@
     nicotine-plus
     rsync
     kitty
+    nmap
+    telegram-desktop
+    caprine-bin
     zerotierone
     wireshark
     discord-canary
