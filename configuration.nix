@@ -222,7 +222,6 @@
     kitty
     nmap
     telegram-desktop
-    caprine-bin
     zerotierone
     wireshark
     discord-canary
